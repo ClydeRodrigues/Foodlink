@@ -1,0 +1,75 @@
+-- Firebase Firestore database structure setup
+-- This is a reference for the Firestore collections structure
+-- Firestore is NoSQL, so this represents the document structure
+
+-- Users Collection
+-- Document ID: user.uid
+-- Fields:
+-- {
+--   uid: string,
+--   email: string,
+--   displayName: string,
+--   photoURL: string,
+--   role: 'business' | 'ngo' | null,
+--   businessName?: string,
+--   address?: string,
+--   createdAt: timestamp,
+--   updatedAt: timestamp
+-- }
+
+-- Items Collection (for business users)
+-- Document ID: auto-generated
+-- Fields:
+-- {
+--   id: string,
+--   businessId: string (user uid),
+--   businessName: string,
+--   itemName: string,
+--   quantity: number,
+--   imageUrl: string,
+--   description?: string,
+--   isApproved: boolean,
+--   isAvailable: boolean,
+--   createdAt: timestamp,
+--   updatedAt: timestamp
+-- }
+
+-- Requests Collection (for NGO requests)
+-- Document ID: auto-generated
+-- Fields:
+-- {
+--   id: string,
+--   ngoId: string (user uid),
+--   ngoName: string,
+--   itemId: string,
+--   businessId: string,
+--   status: 'pending' | 'approved' | 'completed',
+--   requestedQuantity: number,
+--   message?: string,
+--   createdAt: timestamp,
+--   updatedAt: timestamp
+-- }
+
+-- Chats Collection
+-- Document ID: auto-generated (combination of user IDs)
+-- Fields:
+-- {
+--   id: string,
+--   participants: [string, string], -- [businessId, ngoId]
+--   participantNames: [string, string],
+--   lastMessage: string,
+--   lastMessageTime: timestamp,
+--   createdAt: timestamp
+-- }
+
+-- Messages Subcollection (under each chat)
+-- Document ID: auto-generated
+-- Fields:
+-- {
+--   id: string,
+--   senderId: string,
+--   senderName: string,
+--   message: string,
+--   timestamp: timestamp,
+--   read: boolean
+-- }
